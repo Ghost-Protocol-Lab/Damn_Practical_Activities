@@ -1,1 +1,0 @@
-# Damn_Practical_Activities-
