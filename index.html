@@ -3,22 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Event Finder | Ghost Protocol Labs</title>
-  <meta name="description" content="Upcoming CTFs, security conferences, meetups and bug bounty programs, collected from public sources and refreshed every few hours. A Ghost Protocol Labs project.">
+  <title>Damn_Practical_Activities | The Graveyard, Daily Task Summoner</title>
+  <meta name="description" content="Each dawn, one soul is summoned. Daily offensive-security activities from Ghost Protocol Labs.">
   <meta name="theme-color" content="#0b0d10">
   <meta name="color-scheme" content="dark">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Ghost Protocol Labs">
-  <meta property="og:title" content="Event Finder | Ghost Protocol Labs">
-  <meta property="og:description" content="CTFs, conferences, meetups and bug bounty programs, straight from the graveyard.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/pirata-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&amp;family=Pirata+One&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/summon.css">
 </head>
 <body>
-  <a class="skip" href="#panel-events">Skip to events</a>
-
+  <a class="skip" href="#main">Skip to content</a>
   <!-- shared SVG definitions (ghost shape, glow, gradients) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
@@ -45,17 +42,16 @@
   </div>
 
   <header class="nav" id="top">
-    <a class="brand" href="#hero" aria-label="Ghost Protocol Labs event finder, back to the top">
+    <a class="brand" href="#hero" aria-label="Damn_Practical_Activities, back to the top">
       <svg width="22" height="28" viewBox="0 0 56 72" aria-hidden="true"><use href="#gh"/></svg>
-      <span>GHOST PROTOCOL LABS</span>
+      <span>Damn_Practical_Activities</span>
     </a>
     <nav aria-label="Primary">
       <ul>
-        <li><a href="#finder" data-tab="events">Events</a></li>
-        <li><a href="#finder" data-tab="ctfs">CTFs</a></li>
-        <li><a href="#finder" data-tab="programs">Bug bounty</a></li>
-        <li><a href="https://github.com/Ghost-Protocol-Lab" rel="noopener">Labs</a></li>
-        <li><a href="https://ghpl125241o.github.io/GHPL125241O/" rel="noopener">Ghost</a></li>
+        <li><a href="#summon">Summon</a></li>
+        <li><a href="#ledger">Ledger</a></li>
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#connect">Connect</a></li>
       </ul>
     </nav>
   </header>
@@ -66,167 +62,87 @@
       <div class="lantern lantern--r" aria-hidden="true"><svg viewBox="0 0 40 150"><line x1="20" y1="0" x2="20" y2="62" stroke="#26303a" stroke-width="2"/><rect x="11" y="60" width="18" height="5" rx="1" fill="#26303a"/><path d="M14 65h12l3 7v30l-3 7H14l-3-7V72z" fill="#0d1217" stroke="#2a3641"/><ellipse class="flame" cx="20" cy="88" rx="4.500" ry="9" fill="#8b5cf6"/><rect x="11" y="107" width="18" height="4" rx="1" fill="#26303a"/></svg><i class="lantern__glow lantern__glow--p"></i></div>
 
       <div class="hero__inner reveal">
-        <p class="eyebrow">// ghost protocol labs</p>
-        <h1 id="hero-title" class="glitch" data-text="EVENT FINDER" aria-label="Event Finder">EVENT FINDER</h1>
-        <p class="tagline">Security events from beyond the grave</p>
-        <p class="roles" aria-label="Hunting CTFs, conferences, meetups and bug bounty programs">
-          <span aria-hidden="true">&gt; <span id="role">Hunting CTFs</span><span class="caret"></span></span>
+        <p class="eyebrow">// daily task summoner</p>
+        <h1 id="hero-title" class="glitch" data-text="THE GRAVEYARD" aria-label="The Graveyard">THE GRAVEYARD</h1>
+        <p class="tagline">Damn_Practical_Activities</p>
+        <p class="roles" aria-label="Each dawn, one soul is summoned">
+          <span aria-hidden="true">&gt; <span id="role">Each dawn, one soul is summoned</span><span class="caret"></span></span>
         </p>
-        <p class="lede muted">CTFs, conferences, meetups and bug bounty programs from public sources, online and on-site, refreshed every few hours.</p>
-        <p class="status" id="status" aria-live="polite">Loading events</p>
         <div class="cta">
-          <button type="button" class="btn btn--primary" id="subscribe-btn">Subscribe in your calendar</button>
-          <a class="btn" href="#finder">Browse events</a>
+          <a class="btn btn--primary" href="#summon">Summon a task</a>
           <a class="btn" href="https://github.com/Ghost-Protocol-Lab" rel="noopener">Ghost Protocol Labs</a>
+          <a class="btn" href="https://github.com/GHPL125241O" rel="noopener">GitHub profile</a>
         </div>
       </div>
+      <a class="scroll-hint" href="#summon" aria-label="Scroll to the summoner"><span></span></a>
       <div class="graveyard" aria-hidden="true"></div>
     </section>
 
-    <section class="section finder" id="finder" aria-label="Events and bug bounty programs">
+    <section class="section" id="summon" aria-labelledby="summon-title">
       <div class="wrap">
-        <noscript><p class="notice">This page needs JavaScript to show events.</p></noscript>
-
-        <section class="board" id="board" aria-labelledby="board-title" hidden>
-          <h2 id="board-title">Starting soon</h2>
-          <ol class="board-rows" id="board-rows"></ol>
-        </section>
-
-        <p class="notice" id="notice" role="status" hidden></p>
-
-        <div class="tabs" role="tablist" aria-label="Sections">
-          <button type="button" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="true">
-            Events <span class="count" id="count-events"></span>
-          </button>
-          <button type="button" role="tab" id="tab-ctfs" aria-controls="panel-ctfs" aria-selected="false" tabindex="-1">
-            CTFs <span class="count" id="count-ctfs"></span>
-          </button>
-          <button type="button" role="tab" id="tab-programs" aria-controls="panel-programs" aria-selected="false" tabindex="-1">
-            Bug bounty programs <span class="count" id="count-programs"></span>
-          </button>
+        <h2 class="section-title reveal" id="summon-title">Choose Your Ground</h2>
+        <p class="epitaph reveal">Est. in darkness, maintained in discipline.</p>
+        <p class="rule reveal">&#10022; The Rule: no new task may be drawn until today&rsquo;s is buried</p>
+        <div class="summon reveal">
+          <div class="tombs" id="tombs"></div>
+          <button class="btn btn--primary" id="go" disabled>Summon today&rsquo;s task</button>
+          <p class="note" id="note">Select a ground above to begin</p>
+          <p class="locked" id="locked">// a task already walks with you today. complete it first.</p>
         </div>
+        <article class="panel taskcard" id="card" aria-live="polite">
+          <div class="taskcard__id" id="tid" aria-hidden="true"></div>
+          <p class="taskcard__cat" id="tcat"></p>
+          <h3 class="taskcard__title" id="ttitle"></h3>
+          <p class="taskcard__desc" id="tdesc"></p>
+          <p class="taskcard__rule">&#10022; You may not move on until this task is buried &#10022;</p>
+        </article>
+      </div>
+    </section>
 
-        <section id="panel-events" role="tabpanel" aria-labelledby="tab-events">
-          <p class="panel-intro">Conferences, meetups, live-hacking events and anything else that doesn't fit elsewhere. Looking for CTFs? See the CTFs tab.</p>
-          <form class="filters" id="event-filters" role="search" onsubmit="return false">
-            <label class="field search">
-              <span class="sr">Search events</span>
-              <input type="search" id="q" placeholder="Search by name, city, country or topic" autocomplete="off">
-            </label>
-            <div class="chips" id="type-chips" role="group" aria-label="Event type"></div>
-            <div class="row">
-              <div class="seg" id="mode-seg" role="group" aria-label="Where it happens"></div>
-              <label class="field inline">
-                <span>Starts</span>
-                <select id="range">
-                  <option value="all">Any time</option>
-                  <option value="7">In the next 7 days</option>
-                  <option value="30">In the next 30 days</option>
-                  <option value="90">In the next 90 days</option>
-                </select>
-              </label>
-              <label class="check"><input type="checkbox" id="cfp"> <span>Call for papers open</span></label>
-              <button type="button" class="linklike" id="clear-events" hidden>Clear filters</button>
-            </div>
-          </form>
-          <p class="result-count" id="result-count" aria-live="polite"></p>
-          <div id="results"></div>
-        </section>
+    <section class="section" id="ledger" aria-labelledby="ledger-title">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="ledger-title">The Ledger of the Dead</h2>
+        <p class="epitaph reveal">Every soul waiting in the graveyard, counted by ground.</p>
+        <div class="panel reveal">
+          <div class="panel__head"><h3>Souls waiting</h3><span class="panel__meta">one is drawn each dawn</span></div>
+          <div class="tiles" id="tiles"></div>
+          <ul class="bars" id="bars"></ul>
+        </div>
+      </div>
+    </section>
 
-        <section id="panel-ctfs" role="tabpanel" aria-labelledby="tab-ctfs" hidden>
-          <p class="panel-intro">Capture-the-flag competitions from <a href="https://ctftime.org/" rel="noopener">CTFtime</a>, online and on-site, for the next several months. The rating badge is CTFtime's own weight for that event.</p>
-          <form class="filters" id="ctf-filters" role="search" onsubmit="return false">
-            <label class="field search">
-              <span class="sr">Search CTFs</span>
-              <input type="search" id="ctfq" placeholder="Search by name, organizer or format" autocomplete="off">
-            </label>
-            <div class="row">
-              <div class="seg" id="ctf-mode-seg" role="group" aria-label="Where it happens"></div>
-              <label class="field inline">
-                <span>Starts</span>
-                <select id="ctf-range">
-                  <option value="all">Any time</option>
-                  <option value="7">In the next 7 days</option>
-                  <option value="30">In the next 30 days</option>
-                  <option value="90">In the next 90 days</option>
-                </select>
-              </label>
-              <label class="field inline">
-                <span>Sort</span>
-                <select id="ctf-sort">
-                  <option value="start">Soonest first</option>
-                  <option value="rating">Highest rated</option>
-                </select>
-              </label>
-              <label class="check"><input type="checkbox" id="ctf-rated"> <span>Rated CTFs only</span></label>
-              <button type="button" class="linklike" id="clear-ctfs" hidden>Clear filters</button>
-            </div>
-          </form>
-          <p class="result-count" id="ctf-count" aria-live="polite"></p>
-          <div id="ctf-results"></div>
-        </section>
+    <section class="section" id="labs" aria-labelledby="labs-title">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="labs-title">Ghost Protocol Labs</h2>
+        <p class="epitaph reveal">Our offensive security lab. Come haunt with us.</p>
+        <div class="labs reveal"><p>Ghost Protocol Labs is an organization for penetration testing, red teaming and security research. We publish practical write-ups, organize events, and share daily challenges for people learning offensive security.</p>
+          <a class="btn btn--primary" href="https://github.com/Ghost-Protocol-Lab" rel="noopener">Visit Ghost Protocol Labs on GitHub</a></div>
+        <div class="grid grid--repos"><a class="repo reveal" href="https://github.com/Ghost-Protocol-Lab/Damn_Practical_Write_Ups" rel="noopener"><h3>Damn_Practical_Write_Ups</h3><p>Practical write-ups across every field of cyber.</p></a><a class="repo reveal" href="https://github.com/Ghost-Protocol-Lab/Damn_Practical_Workflow" rel="noopener"><h3>Damn_Practical_Workflow</h3><p>How the organization operates.</p></a><a class="repo reveal" href="https://github.com/Ghost-Protocol-Lab/Damn_Practical_EventHub" rel="noopener"><h3>Damn_Practical_EventHub</h3><p>The events we organize.</p></a><a class="repo reveal" href="https://github.com/Ghost-Protocol-Lab/Damn_Practical_EventFinder" rel="noopener"><h3>Damn_Practical_EventFinder</h3><p>Find security events happening around the world.</p></a><a class="repo reveal" href="https://github.com/Ghost-Protocol-Lab/Damn_Practical_Activities" rel="noopener"><h3>Damn_Practical_Activities</h3><p>Daily activities and fun tasks to stay sharp.</p></a></div>
+      </div>
+    </section>
 
-        <section id="panel-programs" role="tabpanel" aria-labelledby="tab-programs" hidden>
-          <p class="panel-intro">Public programs on HackerOne, Bugcrowd, Intigriti and YesWeHack that accept reports right now. Read each program's scope and rules before you test anything.</p>
-          <form class="filters" id="program-filters" role="search" onsubmit="return false">
-            <label class="field search">
-              <span class="sr">Search programs</span>
-              <input type="search" id="pq" placeholder="Search programs by name" autocomplete="off">
-            </label>
-            <div class="row">
-              <label class="field inline">
-                <span>Platform</span>
-                <select id="platform"><option value="">All platforms</option></select>
-              </label>
-              <label class="field inline">
-                <span>Sort by</span>
-                <select id="sort">
-                  <option value="payout">Highest payout</option>
-                  <option value="name">Name</option>
-                </select>
-              </label>
-              <label class="check"><input type="checkbox" id="bounty-only"> <span>Pays bounties only</span></label>
-              <button type="button" class="linklike" id="clear-programs" hidden>Clear filters</button>
-            </div>
-          </form>
-          <p class="result-count" id="program-count" aria-live="polite"></p>
-          <ol class="programs" id="program-results"></ol>
-          <button type="button" class="btn secondary" id="more-programs" hidden>Show more programs</button>
-        </section>
+    <section class="section" id="connect" aria-labelledby="connect-title">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="connect-title">Let&rsquo;s Connect</h2>
+        <p class="epitaph reveal">Send a signal. The ghost will answer.</p>
+        <ul class="links reveal">
+          <li><a href="https://github.com/GHPL125241O" rel="noopener"><b>GitHub</b><span>@GHPL125241O</span></a></li>
+          <li><a href="https://github.com/Ghost-Protocol-Lab" rel="noopener"><b>Ghost Protocol Labs</b><span>Our organization</span></a></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer__rip">
-      <p class="footer__title">Rest in peace, missed deadlines.</p>
-      <p class="muted">Ghost Protocol Labs &middot; <a href="https://github.com/Ghost-Protocol-Lab" rel="noopener">GitHub</a> &middot; <a href="https://ghpl125241o.github.io/GHPL125241O/" rel="noopener">The Ghost of Hacking</a></p>
-      <p class="foot" id="tz-note"></p>
-      <p class="foot">Data comes from <a href="https://ctftime.org/" rel="noopener">CTFtime</a>, <a href="https://github.com/tech-conferences/conference-data" rel="noopener">tech-conferences/conference-data</a>, <a href="https://github.com/arkadiyt/bounty-targets-data" rel="noopener">arkadiyt/bounty-targets-data</a>, any calendar feeds listed in <code>data/sources.json</code>, and events added by hand in <code>data/manual.json</code>. Check each event's own page before you travel or register.</p>
+      <p class="footer__title">Rest in peace, vulnerabilities.</p>
+      <p class="muted">Damn_Practical_Activities &middot; The Graveyard &middot; <a href="https://github.com/Ghost-Protocol-Lab" rel="noopener">Ghost Protocol Labs</a></p>
       <p class="muted small">All content is for education and authorized security testing only.</p>
     </div>
     <div class="graveyard graveyard--footer" aria-hidden="true"></div>
   </footer>
 
-  <dialog id="subscribe-dialog" aria-labelledby="sub-title">
-    <form method="dialog" class="dialog-body">
-      <h2 id="sub-title">Subscribe in your calendar</h2>
-      <p>Every upcoming event appears in your calendar app and updates as this page does. Apps check for changes on their own schedule, so new events can take up to a day to show.</p>
-      <label class="field">
-        <span>Calendar feed address</span>
-        <input type="text" id="sub-url" readonly>
-      </label>
-      <div class="dialog-actions">
-        <button type="button" class="btn btn--primary" id="copy-url">Copy address</button>
-        <a class="btn" id="webcal-link" href="#">Open in calendar app</a>
-        <button class="linklike" value="close">Close</button>
-      </div>
-      <p class="hint" id="copy-hint" role="status"></p>
-    </form>
-  </dialog>
-
-  <script src="assets/core.js"></script>
-  <script src="assets/theme.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/summon.js" defer></script>
 </body>
 </html>

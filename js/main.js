@@ -1,6 +1,8 @@
-/* Event finder: atmosphere and nav. The stars, ghosts, moon parallax, cursor trail, typing line and
- * scroll reveal are the same code as the GHPL125241O site (plain JS, no dependencies).
- * Event data and filtering live in core.js and app.js. */
+/* GHPL125241O: site behaviour. Plain vanilla JS, no dependencies.
+ *  1. atmosphere: stars, drifting ghosts, parallax moon, cursor trail
+ *  2. typing role line, scroll reveal, active nav link
+ *  3. charts rendered from data/modules.json, data/ctfs.json and data/contributions.json
+ */
 (() => {
   "use strict";
 
@@ -82,7 +84,7 @@
   function typeRoles() {
     const el = $("#role");
     if (!el || reduce) return;
-    const roles = ["Hunting CTFs", "Summoning conferences", "Haunting meetups", "Tracking bug bounties", "Stalking CFP deadlines", "Ethical poltergeist"];
+    const roles = ["Each dawn, one soul is summoned", "Choose your ground", "Draw your task", "Bury it before you move on"];
     let i = 0, j = roles[0].length, erasing = true;
     const tick = () => {
       const word = roles[i];
@@ -104,26 +106,26 @@
     items.forEach((n) => io.observe(n));
   }
 
-  /* ------------------------------------------------------------------ nav: top links switch the tabs */
-  function tabNav() {
-    const links = $$(".nav a[data-tab]");
-    links.forEach((a) => a.addEventListener("click", (e) => {
-      const tab = document.getElementById("tab-" + a.dataset.tab);
-      if (!tab) return;
-      e.preventDefault();
-      tab.click();
-      document.getElementById("finder").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-    }));
-    const sync = () => links.forEach((a) => {
-      const t = document.getElementById("tab-" + a.dataset.tab);
-      if (t && t.getAttribute("aria-selected") === "true") a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
+  function activeNav() {
+    if (!("IntersectionObserver" in window)) return;
+    const links = new Map($$('.nav a[href^="#"]').map((a) => [a.getAttribute("href").slice(1), a]));
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.removeAttribute("aria-current"));
+      const a = links.get(e.target.id);
+      if (a) a.setAttribute("aria-current", "true");
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    $$("main section[id]").forEach((s) => io.observe(s));
+  }
+
+  // links still holding a TODO_ placeholder are hidden instead of shipping dead links
+  function hidePlaceholderLinks() {
+    $$(".links li").forEach((li) => {
+      const a = $("a", li);
+      if (a && /TODO_/.test(a.getAttribute("href") || "")) li.hidden = true;
     });
-    const mo = new MutationObserver(sync);
-    $$('[role="tab"]').forEach((t) => mo.observe(t, { attributes: true, attributeFilter: ["aria-selected"] }));
-    sync();
   }
 
   stars(); ghosts(); parallax(); cursorTrail();
-  typeRoles(); reveal(); tabNav();
+  typeRoles(); reveal(); activeNav();
 })();
